@@ -75,7 +75,8 @@ a.tile:hover{border-color:var(--teal);background:var(--soft)}
 .tile small{display:block;color:var(--muted);font-size:.85rem;line-height:1.45;margin-top:2px}
 .tile--tall{flex-direction:column;align-items:flex-start;padding:20px}
 .tile--tall b{font-size:1.1rem}
-.tile--tall small{color:var(--body);font-size:.95rem;line-height:1.55;margin-top:8px;text-wrap:balance}
+.tile--tall small{color:var(--body);font-size:.95rem;line-height:1.55;margin-top:8px;text-wrap:pretty}
+.tile--tall .who{display:none}
 .go{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--crimson);color:#fff;box-shadow:0 6px 14px rgba(173,52,87,.28);transition:background .15s ease}
 .go svg{width:16px;height:16px}
 a.tile:hover .go{background:var(--crimson-dark)}
@@ -95,7 +96,13 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
 .js .r1{animation-delay:.08s}.js .r2{animation-delay:.18s}.js .r3{animation-delay:.28s}.js .r4{animation-delay:.37s}.js .r5{animation-delay:.46s}
 @media (prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none;animation:none}.card,.btn{transition:none}}
 
-@media (min-width:1101px){.card > p{min-height:3.4em}}
+@media (min-width:1101px){
+  .card > p{min-height:3.4em}
+  /* consultation tile: the photo takes the spare height, so the tile has no empty band */
+  .tile--tall{align-items:stretch;gap:0}
+  .tile--tall .who{display:block;flex:1 1 124px;min-height:124px;width:100%;object-fit:cover;object-position:center 9%;border-radius:10px;margin-bottom:16px}
+  .tile--tall .btn{margin-top:16px}
+}
 @media (max-width:1100px){
   .cards3{grid-template-columns:1fr}
   .tile--tall small{max-width:60ch}
@@ -197,7 +204,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
         <h2>Consultation</h2></div>
         <p>Book a call and tell us about your business.</p>
         <div class="tiles">
-          <div class="tile tile--tall"><span><b>Systems Strategy Session</b><small>Together we will scope your project and talk through ways to reach your goals.</small></span><a class="btn btn-primary" href="https://calendly.com/leochenrealtor/sss" target="_blank" rel="noopener noreferrer">Book a call
+          <div class="tile tile--tall"><img class="who" src="/assets/leo-stage.jpg" alt="Leo Chen, founder of Systemology, on stage with his arms wide" width="800" height="800" decoding="async"><span><b>Systems Strategy Session</b><small>Together we will scope your project and talk through ways to reach your goals.</small></span><a class="btn btn-primary" href="https://calendly.com/leochenrealtor/sss" target="_blank" rel="noopener noreferrer">Book a call
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </div>
       </article>
