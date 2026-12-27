@@ -40,7 +40,7 @@ section h2:has(+.deck){margin-bottom:14px}
 h2:has(+ .lead),h2:has(+ .sub),h2:has(+ .ask){margin-bottom:18px}
 h3{font-size:var(--t-m);line-height:1.3;font-weight:700;margin-bottom:6px;letter-spacing:-.015em;text-wrap:balance}
 p{margin-bottom:14px}
-p,li{text-wrap:pretty}
+p,li,td,figcaption{text-wrap:pretty}
 .lead{max-width:40em;margin:0 auto 28px;text-align:center}
 
 /* the one action: a crimson pill */
@@ -60,7 +60,11 @@ p,li{text-wrap:pretty}
 .card{background:var(--card);border-radius:var(--radius);padding:28px;border:1px solid rgba(13,20,35,.08);box-shadow:var(--shadow)}
 .smp{display:inline-block;font-size:var(--t-xs);font-weight:700;line-height:1.3;color:#8a4310;background:#fdebdc;padding:3px 9px;border-radius:6px}
 /* Leo's face, cut from the site photo */
-.ava{display:block;flex:none;width:44px;height:44px;border-radius:50%;background:#1a1f2e url("/assets/leo.jpg") -87px -14px/300px auto no-repeat}
+.ava{display:block;flex:none;width:44px;height:44px;border-radius:50%;background:#1a1f2e url("https://systemology.agency/assets/leo.jpg") -101px -18px/340px auto no-repeat}
+/* second proof inside the hero, under the button */
+.hq{margin:24px 0 0;padding-left:16px;border-left:3px solid var(--blue-mid);font-size:var(--t-s);line-height:1.5}
+.hq blockquote{color:var(--on-dark);font-weight:600}
+.hq figcaption{color:var(--on-dark-soft)}
 
 /* floating pill bar */
 nav{position:sticky;top:12px;z-index:20;padding:12px 24px 0}
@@ -80,11 +84,11 @@ nav .btn{justify-self:end}
 .dark{background:var(--dark);color:var(--on-dark-soft);border-radius:32px}
 .dark h1,.dark h2,.dark h3{color:var(--on-dark)}
 .herocard{padding:60px 56px}
-.hero .grid{display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:center}
+.hero .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
 .hero .copy{display:flex;flex-direction:column;align-items:flex-start}
 .rating{font-size:var(--t-s);font-weight:600;color:var(--on-dark);margin:0 0 18px;display:flex;align-items:center;gap:12px;line-height:1.45}
-h1 .h1a{display:block;font-size:clamp(2.3rem,4.3vw,3.5rem);line-height:1.04;font-weight:800;text-wrap:balance}
-h1 .h1b{display:block;font-size:var(--t-l);line-height:1.28;font-weight:700;color:var(--blue-mid);margin-top:16px;letter-spacing:-.02em;text-wrap:balance}
+h1 .h1a{display:block;font-size:clamp(2.1rem,3.4vw,2.75rem);line-height:1.06;font-weight:800;text-wrap:balance}
+h1 .h1b{display:block;font-size:1.3rem;line-height:1.3;font-weight:700;color:var(--blue-mid);margin-top:16px;letter-spacing:-.02em;text-wrap:balance}
 .hero .sub{margin:20px 0 26px;max-width:34em}
 /* hero points: a three step process, left to right, last step lit red */
 .facts{list-style:none;margin:30px 0 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:repeat(3,1fr);gap:24px;font-size:var(--t-s);line-height:1.5;color:var(--on-dark);align-self:stretch}
@@ -117,11 +121,8 @@ h1 .h1b{display:block;font-size:var(--t-l);line-height:1.28;font-weight:700;colo
 .portrait figcaption b{color:var(--ink)}
 
 /* second proof, right under the hero */
-.strip{padding:24px 0 0}
-.strip .card{text-align:center;padding:28px 32px}
-.strip blockquote{font-size:var(--t-m);line-height:1.5;font-weight:600;color:var(--ink);max-width:36em;margin:0 auto 8px;text-wrap:balance}
-.strip cite{font-style:normal;font-size:var(--t-s);color:var(--muted)}
-.area{font-size:var(--t-s);color:var(--muted);text-align:center;margin:18px auto 0;max-width:52em;text-wrap:balance}
+.strip{padding:20px 0 0}
+.area{font-size:var(--t-s);color:var(--muted);text-align:center;margin:0 auto;max-width:52em;text-wrap:balance}
 
 /* pain: words beside a picture, then before and after */
 .pain .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center}
@@ -141,7 +142,7 @@ h1 .h1b{display:block;font-size:var(--t-l);line-height:1.28;font-weight:700;colo
 
 /* proof wall: everything shows at once */
 .band{background:var(--panel);border-radius:32px;padding:60px 40px}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:0 0 28px;list-style:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 28px;list-style:none}
 .stats li{background:#fff;border-radius:18px;padding:20px 16px;text-align:center;font-size:var(--t-s);line-height:1.45;color:var(--text)}
 .stats b{display:block;font-size:1.45rem;line-height:1.15;letter-spacing:-.03em;color:var(--blue);margin-bottom:6px;font-weight:800}
 .wall{columns:3;column-gap:20px}
@@ -158,7 +159,7 @@ h2 + .vrow,.deck + .vrow{margin-top:0}
 .vrow h3{font-size:1.7rem;line-height:1.15;letter-spacing:-.03em;font-weight:800;margin-bottom:12px}
 .n{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;margin-bottom:14px}
 .n svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.vis{background:var(--panel);border-radius:var(--radius);padding:36px;min-height:420px;display:grid;align-content:center}
+.vis{background:var(--panel);border-radius:var(--radius);padding:36px;min-height:320px;display:grid;align-content:center}
 .ui{background:#fff;border-radius:18px;padding:22px;box-shadow:0 18px 40px rgba(13,20,35,.12)}
 .ui .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 .ui .top b{color:var(--ink);font-size:1rem;letter-spacing:-.01em}
@@ -190,7 +191,7 @@ h2 + .vrow,.deck + .vrow{margin-top:0}
 .note .req figcaption{margin-top:14px;font-size:var(--t-s);line-height:1.4;color:#dbe6f1}
 .note .req figcaption b{color:#fff;margin-right:.35em}
 .sign{display:flex;align-items:center;gap:14px;margin-top:20px;font-size:var(--t-s);color:var(--muted);line-height:1.4}
-.sign .ava{width:56px;height:56px;background-position:-102px -15px;background-size:360px auto}
+.sign .ava{width:56px;height:56px;background-position:-129px -23px;background-size:432px auto}
 .sign b{display:block;color:var(--ink);font-size:1rem}
 
 /* how it works */
@@ -225,7 +226,8 @@ details p{margin:10px 0 0;max-width:40em}
 .closer .dark{padding:60px 56px;text-align:center}
 .closer .sub{max-width:36em;margin:0 auto 28px;text-wrap:balance}
 .closer blockquote{max-width:34em;margin:36px auto 6px;color:var(--on-dark);font-weight:600;text-wrap:balance}
-.closer .rate{font-size:var(--t-s);margin:0}
+.closer blockquote span{display:block;font-weight:400;font-size:var(--t-s);color:var(--on-dark-soft);margin-top:4px}
+.closer .rate{font-size:var(--t-s);margin:14px 0 0}
 .next{list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0 0;text-align:left}
 .next li{counter-increment:n;background:rgba(255,255,255,.07);border-radius:18px;padding:18px;font-size:var(--t-s);line-height:1.5;color:var(--on-dark)}
 .next li::before{content:counter(n);display:block;font-weight:800;color:var(--blue-mid);margin-bottom:4px}
@@ -260,7 +262,6 @@ details p{margin:10px 0 0;max-width:40em}
   .vis{min-height:0}
   .vrow.flip .vis{order:0}
   .stats{grid-template-columns:repeat(2,1fr)}
-  .stats li:first-child{grid-column:span 2}
   .wall{columns:2}
   .grid5{grid-template-columns:1fr 1fr}
   .grid5 .card,.grid5 .card:nth-child(n+4){grid-column:auto}
@@ -279,8 +280,8 @@ details p{margin:10px 0 0;max-width:40em}
   .brand{flex-basis:150px}
   .hero{padding-top:24px}
   .herocard,.closer .dark{padding:36px 22px;border-radius:var(--radius)}
-  h1 .h1a{font-size:2.05rem}
-  h1 .h1b{font-size:1.2rem;margin-top:12px}
+  h1 .h1a{font-size:1.9rem}
+  h1 .h1b{font-size:1.1rem;margin-top:12px}
   .hero .sub{margin:16px 0 20px}
   .hero .btn{width:100%}
   .btn:not(.btn-sm){font-size:.86rem;padding:14px 10px}
@@ -334,7 +335,7 @@ details p{margin:10px 0 0;max-width:40em}
 
 <nav aria-label="Page">
   <div class="bar">
-    <a class="brand" href="#top" aria-label="Systemology, back to the top of this page"><img src="/assets/logo.png" alt="Systemology" width="475" height="75"></a>
+    <a class="brand" href="#top" aria-label="Systemology, back to the top of this page"><img src="https://systemology.agency/assets/logo.png" alt="Systemology" width="475" height="75"></a>
     <div class="anchors">
       <a href="#get">What you get</a>
       <a href="#how">How it works</a>
@@ -351,14 +352,15 @@ details p{margin:10px 0 0;max-width:40em}
     <div class="dark herocard">
       <div class="grid">
         <div class="copy">
-          <p class="rating"><span class="ava" aria-hidden="true"></span><span>Leo sends these same emails to more than 2,800 people in his own database.</span></p>
-          <h1><span class="h1a">Your whole database hears from you every week.</span><span class="h1b">Your first email goes out from your own Gmail within 3 days, and you never write one.</span></h1>
-          <p class="sub">Tired of meaning to follow up and never getting to it? We sort your database, write every email in your voice and send it from your own Gmail. You approve each week in about 2 minutes, and every reply gets an answer with your booking link.</p>
-          <div class="btns"><a class="btn arrow" id="herobtn" href="https://calendly.com/leochenrealtor/sss" target="_blank" rel="noopener noreferrer">Book your Systems Strategy Session</a></div>
+          <p class="rating"><span class="ava" aria-hidden="true"></span><span>Leo sends Deal of the Week and Market Update emails to more than 2,800 people in his own database.</span></p>
+          <h1><span class="h1a">Stay in touch with your whole database every week without feeling salesy.</span><span class="h1b">We write every email in your voice and send it from your own Gmail. The first one goes out within 3 days after you connect your account, once you approve it.</span></h1>
+          <p class="sub">Tired of meaning to follow up and never getting to it? We clean and sort your database, and each group gets useful emails that fit it. You approve each weekly email in about 2 minutes, and replies get an answer with your booking link.</p>
+          <div class="btns"><a class="btn arrow" id="herobtn" href="https://calendly.com/leochenrealtor/sss" target="_blank" rel="noopener noreferrer">Book a call about your database</a></div>
+          <figure class="hq"><blockquote>"Love this email Leo. Love the tone. Fantastic job."</blockquote><figcaption>A reply to one of Leo's Deal of the Week emails</figcaption></figure>
           <ul class="facts">
-            <li><span class="dot" aria-hidden="true"></span>By day 3, your database is cleaned and sorted.</li>
-            <li><span class="dot" aria-hidden="true"></span>Nothing sends until you approve it.</li>
-            <li><span class="dot" aria-hidden="true"></span>Your first email goes out from your own Gmail.</li>
+            <li><span class="dot" aria-hidden="true"></span>You connect your Gmail.</li>
+            <li><span class="dot" aria-hidden="true"></span>You approve each weekly email before it sends.</li>
+            <li><span class="dot" aria-hidden="true"></span>Your first email goes out within 3 days.</li>
           </ul>
         </div>
         <figure class="portrait">
@@ -375,7 +377,7 @@ details p{margin:10px 0 0;max-width:40em}
               <div class="chips"><span class="on">Approve</span><span>Pause this week</span></div>
             </div>
           </div>
-          <figcaption><b>You see every email before it goes to your database.</b> You approve it or pause the week.</figcaption>
+          <figcaption><b>You see each weekly email before it goes to your database.</b> You approve it or pause the week.</figcaption>
         </figure>
       </div>
     </div>
@@ -384,11 +386,7 @@ details p{margin:10px 0 0;max-width:40em}
 
 <section class="strip">
   <div class="wrap">
-    <figure class="card">
-      <blockquote>"Love this email Leo. Love the tone. Fantastic job."</blockquote>
-      <figcaption><cite>A reply to one of Leo's Deal of the Week emails</cite></figcaption>
-    </figure>
-    <p class="area">For solo agents and small teams with a database of past clients, sphere and old leads.</p>
+    <p class="area">The Lifetime Nurture System is for solo agents and small teams with a database of past clients, sphere and old leads.</p>
   </div>
 </section>
 
@@ -399,7 +397,7 @@ details p{margin:10px 0 0;max-width:40em}
         <h2>Your database stops hearing from you the week you get busy.</h2>
         <p class="ask">Does this sound like you?</p>
         <p>You start a follow-up plan, and then a closing pulls you away. A few weeks later, your past clients and old leads have not heard from you at all.</p>
-        <p>Calling everyone to check in feels salesy, so the calls do not happen. Writing an email from scratch takes an hour you do not have. While you wait for a free week, the people most likely to send you business are hearing from another agent.</p>
+        <p>Calling everyone to check in feels salesy, so the calls do not happen. Writing an email from scratch takes time you do not have. While you wait for a free week, the people most likely to send you business may be hearing from another agent.</p>
         <p class="turn">You can stay in front of every one of them each week, without writing a single email.</p>
       </div>
       <figure class="vis" aria-hidden="true">
@@ -416,44 +414,43 @@ details p{margin:10px 0 0;max-width:40em}
     <table class="cmp">
       <thead><tr><th scope="col">Before, on your own</th><th scope="col" class="us">After, with Lifetime Nurture</th></tr></thead>
       <tbody>
-        <tr><td class="old">You start a follow-up plan and get pulled away.</td><td class="us">Your database gets an email every week, whether you are busy with closings or on vacation.</td></tr>
+        <tr><td class="old">You start a follow-up plan and get pulled away.</td><td class="us">A new email is ready for your OK every week, even when closings fill your calendar.</td></tr>
         <tr><td class="old">Calling to check in feels salesy, so you put it off.</td><td class="us">Every email gives people something useful and ends by inviting a reply.</td></tr>
         <tr><td class="old">You stare at a blank email and send nothing.</td><td class="us">Each email is written for you in your voice, and you approve it in about 2 minutes.</td></tr>
-        <tr><td class="old">A newsletter goes out from an address your clients do not know.</td><td class="us">Every email comes from your own Gmail, so people see your name and reply straight to you.</td></tr>
+        <tr><td class="old">A newsletter goes out from an address your clients do not know.</td><td class="us">Every email comes from your own address, so people see your name and reply straight to you.</td></tr>
         <tr><td class="old">A reply sits in your inbox until you have time.</td><td class="us">Each reply gets an answer with your booking link.</td></tr>
         <tr><td class="old">You do not know who in your database is paying attention.</td><td class="us">A weekly report shows who replied and which replies turned into a call.</td></tr>
         <tr><td class="old">Everyone gets the same email, or nobody gets one.</td><td class="us">Past clients, sphere, old leads, buyers and sellers each get the emails that fit them.</td></tr>
       </tbody>
     </table>
-    <p class="cta"><a class="btn arrow" href="https://calendly.com/leochenrealtor/sss" target="_blank" rel="noopener noreferrer">Book your Systems Strategy Session</a></p>
+    <p class="cta"><a class="btn arrow" href="https://calendly.com/leochenrealtor/sss" target="_blank" rel="noopener noreferrer">Book a call about your database</a></p>
   </div>
 </section>
 
 <section class="proof" id="proof">
   <div class="wrap">
     <div class="band">
-      <h2>Get the weekly emails Leo already sends to his own database</h2>
-      <p class="lead">Leo Chen is a licensed California agent, and he sends these emails for his own real estate business. The numbers below are from his own sends. The first six quotes are real replies to his Deal of the Week emails.</p>
+      <h2>Send your database the kinds of emails Leo sends his own</h2>
+      <p class="lead">Leo Chen is a licensed California agent, and he sends Deal of the Week, Market Update and Open House emails for his own real estate business. The numbers below are from his own sends. The unsigned quotes are real replies to his Deal of the Week emails.</p>
       <ul class="stats">
         <li><b>2,800+</b>people on Leo's own email list</li>
-        <li><b>25</b>broadcasts sent to that list from July 29 to November 11, 2026</li>
+        <li><b>25</b>email broadcasts Leo sent from July 29 to November 11, 2026</li>
         <li><b>122</b>real replies to Leo's Deal of the Week emails, 2020 to 2024</li>
-        <li><b>73+</b>CRM Money Machines built for agents in 2024</li>
-        <li><b>2014</b>was the year Leo got his California license</li>
+        <li><b>2014</b>the year Leo became a licensed California agent</li>
       </ul>
       <div class="wall">
-        <figure class="card rev"><blockquote>"Love this email Leo. Love the tone. Fantastic job."</blockquote><figcaption>Reply to a Deal of the Week email</figcaption></figure>
-        <figure class="card rev"><blockquote>"I have a buyer for this property."</blockquote><figcaption>Reply to a Deal of the Week email</figcaption></figure>
-        <figure class="card rev"><blockquote>"Unique way to grasp the recipient's attention."</blockquote><figcaption>Reply to a Deal of the Week email</figcaption></figure>
         <figure class="card rev"><blockquote>"Leo &amp; Systemology has been a game-changer for my real estate business. I had no idea where to even begin, and the minute Leo stepped in I felt at ease."</blockquote><figcaption><b>Melanie Gundersheim</b>The Gundersheim Group, Boston. Systemology client</figcaption></figure>
+        <figure class="card rev"><blockquote>"What a deal. Very nice Leo."</blockquote><figcaption>Reply to a Deal of the Week email</figcaption></figure>
+        <figure class="card rev"><blockquote>"I have a buyer for this property."</blockquote><figcaption>Reply to a Deal of the Week email</figcaption></figure>
+        <figure class="card rev"><blockquote>"What sets Leo apart is his deep expertise in both tech and luxury real estate."</blockquote><figcaption><b>Tamina Aratari</b>Sarasota. Systemology client</figcaption></figure>
+        <figure class="card rev"><blockquote>"Unique way to grasp the recipient's attention."</blockquote><figcaption>Reply to a Deal of the Week email</figcaption></figure>
         <figure class="card rev"><blockquote>"I am interested, for myself!"</blockquote><figcaption>Reply to a Deal of the Week email</figcaption></figure>
         <figure class="card rev"><blockquote>"YOUR DEAL OF THE WEEK IS A GREAT IDEA"</blockquote><figcaption>Reply to a Deal of the Week email</figcaption></figure>
-        <figure class="card rev"><blockquote>"What sets Leo apart is his deep expertise in both tech and luxury real estate."</blockquote><figcaption><b>Tamina Aratari</b>Sarasota. Systemology client</figcaption></figure>
-        <figure class="card rev"><blockquote>"I will pay 2M and get it today."</blockquote><figcaption>Reply to a Deal of the Week email</figcaption></figure>
-        <figure class="card rev"><blockquote>"He has been an incredible asset to my business as my new CTO, helping me implement the right systems and lead flow so I can be in my best gift: deepening relationships and taking care of clients."</blockquote><figcaption><b>Kara Chaffin Donofrio</b>KCD Group. Systemology client</figcaption></figure>
+        <figure class="card rev"><blockquote>"I would love to hear more about it"</blockquote><figcaption>Reply to a Deal of the Week email</figcaption></figure>
+        <figure class="card rev"><blockquote>"Thanks for updates as always. Great off market listing!"</blockquote><figcaption>Reply to a Deal of the Week email</figcaption></figure>
       </div>
-      <p class="under">The Lifetime Nurture System is new, so you would be one of its first clients. The replies above are to Leo's own emails, and the client quotes are about his systems work.</p>
-      <p class="cta"><a class="btn arrow" href="https://calendly.com/leochenrealtor/sss" target="_blank" rel="noopener noreferrer">Book your Systems Strategy Session</a></p>
+      <p class="under">The Lifetime Nurture System is new, so you would be one of its first clients. Leo sends his own emails through an email platform today. The replies above are from 2020 to 2024. The client quotes are about his systems work.</p>
+      <p class="cta"><a class="btn arrow" href="https://calendly.com/leochenrealtor/sss" target="_blank" rel="noopener noreferrer">Book a call about your database</a></p>
     </div>
   </div>
 </section>
@@ -495,7 +492,7 @@ details p{margin:10px 0 0;max-width:40em}
       <div>
         <span class="n" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
         <h3>Approve the week in about 2 minutes.</h3>
-        <p>You get a preview of each email before it goes out. You approve it or press pause, and nothing reaches your database without your OK.</p>
+        <p>You get a preview of each weekly email before it goes out. You approve it or press pause, and no weekly email reaches your database without your OK.</p>
       </div>
     </div>
 
@@ -511,19 +508,19 @@ details p{margin:10px 0 0;max-width:40em}
       </div>
       <div>
         <span class="n" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg></span>
-        <h3>Turn replies into booked calls.</h3>
-        <p>Every email ends by inviting a reply. When someone answers, our AI agent replies from your Gmail with your Google Calendar booking link, and it follows up if they go quiet.</p>
+        <h3>Give every reply a quick next step.</h3>
+        <p>Every email ends by inviting a reply. When someone answers, our AI agent replies from your Gmail with your Google Calendar booking link, and it follows up if they go quiet. You can read every answer in your Sent folder.</p>
       </div>
     </div>
 
     <div class="grid5">
-      <div class="card"><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><h3>Show up in their inbox as you.</h3><p>Every email is sent from your own Gmail address, so people see your name and can reply straight to you. We check your domain settings and send in batches under Gmail's daily limits. Each email carries an unsubscribe link and your business address.</p></div>
+      <div class="card"><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><h3>Send every email under your own name.</h3><p>Every email is sent from your own Gmail address, so people see your name and can reply straight to you. We check your domain settings and send in batches under Gmail's daily limits. Each email carries an unsubscribe link and your business address.</p></div>
       <div class="card"><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>Send each group the emails that fit them.</h3><p>We load your database, remove the bad addresses and sort everyone into five groups: past clients, sphere, old leads, buyers and sellers. You get a count for each group by day 3.</p></div>
       <div class="card"><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9.5l9-7 9 7V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><h3>Give your database a reason to open every week.</h3><p>Your emails rotate through Deal of the Week, Market Update, Seller and Buyer Q&amp;A, Open House, Community and News. Each one gives people something useful about their own market.</p></div>
-      <div class="card"><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span><h3>Wake up the leads and past clients who went quiet.</h3><p>New leads get a Welcome email. After that, the Seller Activation, Buyer Activation and Buyer Win-Back campaigns go to the groups they fit.</p></div>
+      <div class="card"><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span><h3>Reach out again to the leads who went quiet.</h3><p>New leads get a Welcome email. After that, the Seller Activation, Buyer Activation and Buyer Win-Back campaigns go to the groups they fit.</p></div>
       <div class="card"><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span><h3>Know who replied every week.</h3><p>Starting on day 7, you get a weekly report. It shows what was sent, who replied, which replies were answered and which ones turned into a call.</p></div>
     </div>
-    <p class="cta"><a class="btn arrow" href="https://calendly.com/leochenrealtor/sss" target="_blank" rel="noopener noreferrer">Book your Systems Strategy Session</a></p>
+    <p class="cta"><a class="btn arrow" href="https://calendly.com/leochenrealtor/sss" target="_blank" rel="noopener noreferrer">Book a call about your database</a></p>
   </div>
 </section>
 
@@ -557,7 +554,7 @@ details p{margin:10px 0 0;max-width:40em}
       <h2>Get your first email out in 3 steps</h2>
       <ol class="steps">
         <li><strong>Connect your Gmail.</strong>You click connect, and we handle the rest of the setup. We check your domain settings and load your database.</li>
-        <li><strong>See your database sorted.</strong>By day 3, you get a count of your past clients, sphere, old leads, buyers and sellers, along with your first email preview.</li>
+        <li><strong>See your database sorted.</strong>Within 3 days, you get a count of your past clients, sphere, old leads, buyers and sellers, along with your first email preview.</li>
         <li><strong>Approve it and stay in touch.</strong>You approve the first email in about 2 minutes, and it goes out from your Gmail. After that, a new preview arrives every week.</li>
       </ol>
     </div>
@@ -581,33 +578,34 @@ details p{margin:10px 0 0;max-width:40em}
       </div>
     </div>
     <div class="terms">
-      <p>The system works with a Gmail or Google Workspace address. Larger lists go out in batches over a few days, so your account stays inside Gmail's daily limits.</p>
+      <p>The system works with a Gmail or Google Workspace address. Large lists go out in batches under Gmail's daily limits. A list of about 2,850 people takes about 2 days on Google Workspace and about 6 days on free Gmail.</p>
       <p>The system is email only. Text messages are not part of it today.</p>
     </div>
-    <p class="cta"><a class="btn arrow" href="https://calendly.com/leochenrealtor/sss" target="_blank" rel="noopener noreferrer">Book your Systems Strategy Session</a></p>
+    <p class="cta"><a class="btn arrow" href="https://calendly.com/leochenrealtor/sss" target="_blank" rel="noopener noreferrer">Book a call about your database</a></p>
   </div>
 </section>
 
 <section class="faq" id="faq">
   <div class="wrap">
     <div class="inner">
-      <h2>Your questions, answered before you book</h2>
+      <h2>Know what you are getting before you book</h2>
       <div class="promise">
         <h3>Our promise</h3>
-        <p>Nothing goes to your database until you approve it, and you can pause any week. Every email comes from your own Gmail, so you can see everything that was sent in your name. We do not guarantee replies, leads or closed deals.</p>
+        <p>You approve each weekly email before it goes out, and you can pause any week. Our AI agent answers replies for you, and you can read every answer in your Sent folder. We do not guarantee replies, leads or closed deals.</p>
       </div>
       <details><summary>What is the Lifetime Nurture System?</summary><p>The Lifetime Nurture System is done-for-you email follow-up for real estate agents. We write weekly emails in your voice and send them from your own Gmail to your whole database. Replies come back to you, and our AI agent answers them with your booking link.</p></details>
       <details><summary>What is included?</summary><p>You get your database cleaned and sorted, weekly emails written in your voice, a preview to approve each week, replies answered with your booking link and a weekly report. New leads also get a Welcome email, and the Seller Activation, Buyer Activation and Buyer Win-Back campaigns go to the groups they fit.</p></details>
       <details><summary>How much does it cost?</summary><p>Setup is $997 one time. After that, the system is $97 a month.</p></details>
-      <details><summary>Will the emails sound like me?</summary><p>Our AI agent reads your Sent folder to learn how you write, and each email is written in that voice. You see every email before it sends.</p></details>
+      <details><summary>Will the emails sound like me?</summary><p>Our AI agent reads your Sent folder to learn how you write, and each email is written in that voice. You see each weekly email before it sends.</p></details>
+      <details><summary>What do you read in my Gmail?</summary><p>Our AI agent reads your Sent folder to learn how you write. We also read the replies to your emails, so we can answer them and count them in your weekly report.</p></details>
       <details><summary>Will this hurt my Gmail or look like spam?</summary><p>We check your domain settings before the first send, and we send in batches under Gmail's daily limits. Every email carries an unsubscribe link and your business address. We also remove bad addresses from your database before anything goes out.</p></details>
       <details><summary>How much of my time does it take?</summary><p>You click connect once at the start. After that, approving the week takes about 2 minutes.</p></details>
-      <details><summary>My clients do not open emails. Is this still worth it?</summary><p>Many agents say that before they send anything. Leo's three most recent sends to his own list drew 51, 77 and 65 clicks. We do not guarantee replies, and the weekly report shows you what your own database does.</p></details>
-      <details><summary>What happens when someone replies?</summary><p>The reply arrives in your Gmail, in the same thread as the email. Our AI agent answers it with your Google Calendar booking link and follows up if the person goes quiet.</p></details>
-      <details><summary>How fast does it start?</summary><p>By day 3, your database is sorted, you have approved your first email and it has gone out from your Gmail. A larger list finishes sending over the next few days.</p></details>
-      <details><summary>Is this the same as Deal of the Week Pro?</summary><p>No. Deal of the Week Pro gives you 3 finished listing emails every Tuesday, and you send them yourself. With the Lifetime Nurture System, we send for you from your own Gmail, and you get more kinds of email.</p></details>
+      <details><summary>My clients do not open emails. Is this still worth it?</summary><p>Three emails Leo sent in early November 2026 got 51, 77 and 65 clicks from a list of about 2,850 people. We do not guarantee replies, and the weekly report shows you what your own database does.</p></details>
+      <details><summary>What happens when someone replies?</summary><p>The reply arrives in your Gmail, in the same thread as the email. Our AI agent answers it with your Google Calendar booking link and follows up if the person goes quiet. You can read every answer in your Sent folder.</p></details>
+      <details><summary>How fast does it start?</summary><p>Within 3 days after you connect your Gmail, your database is sorted, you have approved your first email and it has gone out to the first batch. A list of about 2,850 people finishes sending in about 2 days on Google Workspace and about 6 days on free Gmail.</p></details>
+      <details><summary>Is this the same as Deal of the Week Pro?</summary><p>No. Deal of the Week Pro sends you 3 finished Deal of the Week emails every Tuesday, and you send them yourself. With the Lifetime Nurture System, we send for you from your own Gmail, and you get more kinds of email.</p></details>
       <details><summary>Do you send text messages?</summary><p>No. The system is email only today.</p></details>
-      <details><summary>Who runs this?</summary><p>Leo Chen runs Systemology Agency. He has been a licensed California real estate agent since 2014, and he sends these same kinds of email to his own database.</p></details>
+      <details><summary>Who runs this?</summary><p>Leo Chen runs Systemology Agency. He has been a licensed California real estate agent since 2014, and he sends Deal of the Week, Market Update and Open House emails to his own database.</p></details>
     </div>
   </div>
 </section>
@@ -615,18 +613,18 @@ details p{margin:10px 0 0;max-width:40em}
 <section class="closer">
   <div class="wrap">
     <div class="dark">
-      <h2>Send your first email within 3 days, and stay in touch every week after that</h2>
-      <p class="sub">Book a call, and together we will scope your database and your goals. If it is a fit, you connect your Gmail and we do the rest.</p>
-      <a class="btn arrow" href="https://calendly.com/leochenrealtor/sss" target="_blank" rel="noopener noreferrer">Book your Systems Strategy Session</a>
+      <h2>Stay in touch every week, starting 3 days after you connect your Gmail</h2>
+      <p class="sub">Book a call, and we will talk through your database and what you want from it. If it is a fit, you connect your Gmail and we do the rest.</p>
+      <a class="btn arrow" href="https://calendly.com/leochenrealtor/sss" target="_blank" rel="noopener noreferrer">Book a call about your database</a>
       <p class="fine">Setup is $997 one time, and the system is $97 a month after that.</p>
-      <blockquote>"Unique way to grasp the recipient's attention." A reply to one of Leo's Deal of the Week emails</blockquote>
-      <p class="rate">Leo sends these same emails to more than 2,800 people in his own database.</p>
+      <blockquote>"Yoooo Leo! Long time no talk. Still getting your emails. Cool info."<span>A reply to one of Leo's Deal of the Week emails</span></blockquote>
+      <p class="rate">Leo sends Deal of the Week and Market Update emails to more than 2,800 people in his own database.</p>
       <h3>What happens next</h3>
       <ol class="next">
         <li>You pick a time for your call.</li>
         <li>We talk through your database and how you follow up today.</li>
-        <li>If it is a fit, you connect your Gmail.</li>
-        <li>Your first email goes out within 3 days.</li>
+        <li>If it is a fit, you pay the $997 setup and connect your Gmail.</li>
+        <li>Your first email goes out within 3 days after that, once you approve it.</li>
       </ol>
       <p class="who">Leo Chen, founder of Systemology Agency. Licensed California real estate agent since 2014, DRE 01958853.</p>
     </div>
@@ -637,11 +635,11 @@ details p{margin:10px 0 0;max-width:40em}
 <footer class="site-ft">
   <div class="wrap">
     <div class="ft-logos">
-      <a href="/" target="_blank" rel="noopener noreferrer"><img src="/assets/logo-white.png" alt="Systemology" width="600" height="225" loading="lazy"></a>
+      <a href="https://systemology.agency/"><img src="https://systemology.agency/assets/logo-white.png" alt="Systemology" width="600" height="225" loading="lazy"></a>
     </div>
     <div class="ft-cols">
       <div><h4>Systemology</h4><p>AI systems and CRM builds for real estate agents and teams.</p></div>
-      <div><h4>Support</h4><p><a href="mailto:dreamteam@systemology.agency" target="_blank" rel="noopener noreferrer">dreamteam@systemology.agency</a></p></div>
+      <div><h4>Support</h4><p><a href="https://systemology.agency/contact/">Send us a message</a></p></div>
     </div>
     <div class="ft-legal">
       <p>&copy; 2026 Systemology Agency</p>
