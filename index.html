@@ -76,7 +76,51 @@ main{flex:1}
 .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px;box-shadow:var(--shadow)}
 .card .head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
 .card .ico{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal)}
-.card .ico svg{width:24px;height:24px}
+/* 3D card icons: .i3-b is a CSS box, faces in order front, right, back, left, top, bottom */
+.i3{position:relative;display:block;width:46px;height:46px;perspective:220px;--dk:#1b4670}
+.i3-sh{position:absolute;left:6px;right:6px;bottom:4px;height:9px;background:radial-gradient(closest-side,rgba(27,70,112,.42),rgba(27,70,112,0))}
+.i3-v,.i3-m{position:absolute;inset:0;transform-style:preserve-3d}
+.i3-v{transform:translateY(-2px) rotateX(-24deg)}
+.i3-b{position:absolute;left:23px;top:23px;width:0;height:0;transform-style:preserve-3d}
+.i3-b>i{position:absolute;left:calc(var(--w)/-2);top:calc(var(--h)/-2);width:var(--w);height:var(--h);background:var(--f);transform:translateZ(calc(var(--d)/2))}
+.i3-b>i:nth-child(2),.i3-b>i:nth-child(4){left:calc(var(--d)/-2);width:var(--d);background:var(--r);transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
+.i3-b>i:nth-child(3){transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
+.i3-b>i:nth-child(4){background:var(--l);transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.i3-b>i:nth-child(n+5){top:calc(var(--d)/-2);height:var(--d);background:var(--t);transform:rotateX(90deg) translateZ(calc(var(--h)/2))}
+.i3-b>i:nth-child(6){background:var(--dk);transform:rotateX(-90deg) translateZ(calc(var(--h)/2))}
+/* box: turns once every 10s, side faces darken as they turn away from the light */
+.i3-box .i3-m{transform:rotateY(-40deg);animation:i3-spin 10s linear infinite}
+.i3-box .i3-b{--w:80px;--h:76px;--d:80px;--r:#4a84b8;--l:#4a84b8;--f:linear-gradient(#e9f0f7,#e9f0f7) 50% 0/20px 26px no-repeat #4a84b8;--t:linear-gradient(90deg,transparent 30px,#fff 30px 50px,transparent 50px) #a5c3de;transform:scale3d(.25,.25,.25)}
+.i3-box .i3-b>i{box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+.i3-box .i3-b>i:nth-child(-n+4)::after{content:"";position:absolute;inset:0;background:var(--dk);opacity:0;animation:i3-shade 5s cubic-bezier(.37,0,.63,1) infinite alternate}
+.i3-box .i3-b>i:nth-child(2)::after{opacity:.5;animation-delay:-2.5s}
+.i3-box .i3-b>i:nth-child(3)::after{animation-delay:-5s}
+.i3-box .i3-b>i:nth-child(4)::after{animation-delay:-7.5s}
+@keyframes i3-spin{to{transform:rotateY(320deg)}}
+@keyframes i3-shade{from{opacity:0}to{opacity:1}}
+/* clipboard: rocks left and right, ticks land one after the other */
+.i3-clip .i3-m{transform:rotateY(-20deg);animation:i3-rock 2.5s ease-in-out infinite alternate}
+.i3-clip .i3-b{--w:22px;--h:26px;--d:5.5px;--f:#1b4670;--r:#143652;--l:#3a72a5;--t:#8db2d3}
+.i3-clip .i3-b+.i3-b{--w:10px;--h:5px;--d:3px;--f:#5b93c4;--r:#255c8e;--l:#8db2d3;--t:#dbe7f2;transform:translate3d(0,-12px,4.8px)}
+.i3 .i3-pg{position:absolute;display:block;background:#fff;transform-origin:0 0} /* drawn at 4x and scaled down so it stays sharp */
+.i3-clip .i3-pg{left:14px;top:12.5px;width:72px;height:88px;transform:translateZ(3px) scale(.25)}
+.i3-tk{transform-origin:4.5px 8.7px;animation:i3-t1 5s ease-out infinite}
+.i3-tk+.i3-tk{transform-origin:4.5px 15.9px;animation-name:i3-t2}
+@keyframes i3-rock{to{transform:rotateY(20deg)}}
+@keyframes i3-t1{0%,12%{opacity:0;transform:scale(.4)}18%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@keyframes i3-t2{0%,34%{opacity:0;transform:scale(.4)}40%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+/* calendar: the next page swings down from the rings, twice per loop */
+.i3-cal .i3-m{transform:rotateY(-26deg);animation:i3-sway 4s ease-in-out infinite alternate}
+.i3-cal .i3-b{--w:25px;--h:23px;--d:5px;--f:linear-gradient(#255c8e 6.5px,#fff 6.5px);--r:#1b4670;--l:#3a72a5;--t:#8db2d3}
+.i3-cal .i3-b+.i3-b{--w:2.4px;--h:5px;--d:7px;--f:#dbe7f2;--r:#6f9cc4;--l:#8db2d3;--t:#fff;transform:translate(-6px,-11.5px)}
+.i3-cal .i3-b+.i3-b+.i3-b{transform:translate(6px,-11.5px)}
+.i3-cal .i3-pg{left:10.5px;top:18px;width:100px;height:66px;transform:translateZ(2.6px) scale(.25);backface-visibility:hidden}
+.i3-cal .i3-pg+.i3-pg{transform:translateZ(2.8px) rotateX(125deg) scale(.25);animation:i3-f1 8s infinite}
+.i3-cal .i3-pg+.i3-pg+.i3-pg{transform:translateZ(3px) rotateX(125deg) scale(.25);animation-name:i3-f2}
+@keyframes i3-sway{to{transform:rotateY(-16deg)}}
+@keyframes i3-f1{0%,20%{transform:translateZ(2.8px) rotateX(125deg) scale(.25);animation-timing-function:cubic-bezier(.45,0,.3,1)}34%,100%{transform:translateZ(2.8px) scale(.25)}}
+@keyframes i3-f2{0%,70%{transform:translateZ(3px) rotateX(125deg) scale(.25);animation-timing-function:cubic-bezier(.45,0,.3,1)}84%,100%{transform:translateZ(3px) scale(.25)}}
+@media (prefers-reduced-motion:reduce){.i3 *,.i3 ::after{animation:none!important}}
 .card h2{font-size:1.5rem}
 .card > p{margin-bottom:22px;text-wrap:balance}
 .tiles{flex:1;display:grid;grid-auto-rows:1fr;gap:10px}
@@ -222,7 +266,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
 
     <div class="cards3">
       <article class="card rise r2">
-        <div class="head"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></svg></div>
+        <div class="head"><div class="ico"><span class="i3 i3-box" aria-hidden="true"><span class="i3-sh"></span><span class="i3-v"><span class="i3-m"><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span></span></span></span></div>
         <h2>Products</h2></div>
         <p>Buy online and use them yourself.</p>
         <div class="tiles">
@@ -233,7 +277,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
       </article>
 
       <article class="card rise r3">
-        <div class="head"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></div>
+        <div class="head"><div class="ico"><span class="i3 i3-clip" aria-hidden="true"><span class="i3-sh"></span><span class="i3-v"><span class="i3-m"><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="i3-pg" viewBox="0 0 18 22" fill="none"><path d="M2.2 6.4h4.6v4.6H2zM2.2 13.6h4.6v4.6H2z" fill="#cfdfed"/><path d="M9 8.7h6.6M9 15.9h6.6" stroke="#255c8e" stroke-width="1.7" stroke-linecap="round"/><g class="i3-tk"><rect x="2.2" y="6.4" width="4.6" height="4.6" rx="1.1" fill="#255c8e"/><path d="M3.3 8.8l.9.9 1.6-1.9" stroke="#fff" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/></g><g class="i3-tk"><rect x="2.2" y="13.6" width="4.6" height="4.6" rx="1.1" fill="#255c8e"/><path d="M3.3 16.0l.9.9 1.6-1.9" stroke="#fff" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span></span></span></div>
         <h2>Programs</h2></div>
         <p>We build your system or coach you to run it.</p>
         <div class="tiles">
@@ -244,7 +288,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
       </article>
 
       <article class="card rise r4">
-        <div class="head"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div>
+        <div class="head"><div class="ico"><span class="i3 i3-cal" aria-hidden="true"><span class="i3-sh"></span><span class="i3-v"><span class="i3-m"><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="i3-pg" viewBox="0 0 25 16.5"><path d="M.2 0v16.3h24.6V0" fill="none" stroke="#a5c3de" stroke-width=".4"/><path d="M3.1 2.4h2.6v2h-2.6zM8.5 2.4h2.6v2h-2.6zM13.9 2.4h2.6v2h-2.6zM19.3 2.4h2.6v2h-2.6zM3.1 7.2h2.6v2h-2.6zM8.5 7.2h2.6v2h-2.6zM19.3 7.2h2.6v2h-2.6zM3.1 12.0h2.6v2h-2.6zM8.5 12.0h2.6v2h-2.6zM13.9 12.0h2.6v2h-2.6zM19.3 12.0h2.6v2h-2.6z" fill="#b3cbe0"/><circle cx="15.2" cy="8.2" r="2.3" fill="#255c8e"/></svg><svg class="i3-pg" viewBox="0 0 25 16.5"><path d="M.2 0v16.3h24.6V0" fill="none" stroke="#a5c3de" stroke-width=".4"/><path d="M3.1 2.4h2.6v2h-2.6zM8.5 2.4h2.6v2h-2.6zM13.9 2.4h2.6v2h-2.6zM19.3 2.4h2.6v2h-2.6zM3.1 7.2h2.6v2h-2.6zM8.5 7.2h2.6v2h-2.6zM13.9 7.2h2.6v2h-2.6zM19.3 7.2h2.6v2h-2.6zM3.1 12.0h2.6v2h-2.6zM13.9 12.0h2.6v2h-2.6zM19.3 12.0h2.6v2h-2.6z" fill="#b3cbe0"/><circle cx="9.8" cy="13.0" r="2.3" fill="#255c8e"/></svg><svg class="i3-pg" viewBox="0 0 25 16.5"><path d="M.2 0v16.3h24.6V0" fill="none" stroke="#a5c3de" stroke-width=".4"/><path d="M3.1 2.4h2.6v2h-2.6zM8.5 2.4h2.6v2h-2.6zM13.9 2.4h2.6v2h-2.6zM19.3 2.4h2.6v2h-2.6zM3.1 7.2h2.6v2h-2.6zM8.5 7.2h2.6v2h-2.6zM19.3 7.2h2.6v2h-2.6zM3.1 12.0h2.6v2h-2.6zM8.5 12.0h2.6v2h-2.6zM13.9 12.0h2.6v2h-2.6zM19.3 12.0h2.6v2h-2.6z" fill="#b3cbe0"/><circle cx="15.2" cy="8.2" r="2.3" fill="#255c8e"/></svg></span></span></span></div>
         <h2>Consultation</h2></div>
         <p>Book a call and tell us about your business.</p>
         <div class="tiles">
