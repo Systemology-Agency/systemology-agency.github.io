@@ -37,6 +37,8 @@ h1{color:var(--ink);line-height:1.15;font-weight:800;letter-spacing:-.01em}
 .btn-primary:hover{background:var(--crimson-dark);transform:translateY(-2px)}
 .btn svg{width:18px;height:18px}
 a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+button.btn{font-family:inherit;line-height:inherit}
 
 .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:92px;gap:16px}
@@ -60,6 +62,22 @@ footer p{text-wrap:balance}
 footer a{color:#dbe2ec;text-decoration:none}
 footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:24px;font-size:.78rem;line-height:1.6}
 
+.wl{margin:auto;padding:0;width:min(460px,calc(100% - 32px));border:0;border-radius:var(--radius);background:#fff;color:var(--body);box-shadow:0 24px 60px rgba(29,35,48,.3)}
+.wl::backdrop{background:rgba(29,35,48,.62)}
+.wl-box{position:relative;padding:32px}
+.wl h2{color:var(--ink);font-size:1.4rem;line-height:1.2;font-weight:800;margin-bottom:10px;padding-right:28px;text-wrap:balance}
+.wl p{line-height:1.5}
+.wl-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-family:inherit;font-size:1.6rem;line-height:1;cursor:pointer}
+.wl label{display:block;color:var(--ink);font-weight:600;font-size:.9rem;margin-top:12px}
+.wl input{display:block;width:100%;font-family:inherit;font-size:1rem;color:var(--ink);background:#fff;padding:9px 14px;border:1px solid var(--line);border-radius:12px}
+.wl .btn{width:100%;margin-top:20px}
+.wl .btn:disabled{opacity:.6;cursor:default}
+.wl-plain{background:#fff;color:var(--ink);border-color:var(--line)}
+.wl-fine{color:var(--muted);font-size:.82rem;text-align:center;margin-top:12px}
+#wl-err{color:var(--crimson);font-weight:600;font-size:.9rem;margin-top:8px}
+#wl-err:empty{margin:0}
+.wl .wl-hp{position:absolute;left:-9999px;width:1px;height:1px}
+
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
 @media (max-width:1100px){.hero{padding:64px 0 72px}}
 @media (max-width:600px){
@@ -68,6 +86,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
   .nav .btn{padding:10px 12px;font-size:.88rem}
   .lead{font-size:1.1rem}
   footer .wrap{grid-template-columns:1fr;gap:24px}
+  .wl-box{padding:24px}
 }
 </style>
 </head>
@@ -86,8 +105,8 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
     <span class="tag">Coming soon in 2027</span>
     <h1>Lifetime Nurture System</h1>
     <p class="lead">Emails that keep your database warm for life, so past clients and leads think of you first.</p>
-    <a class="btn btn-primary" href="https://calendly.com/leochenrealtor/sss" target="_blank" rel="noopener noreferrer">Book a call
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <button type="button" class="btn btn-primary" id="wl-open">Join the wait list
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     <a class="back" href="/">Back to all offers</a>
   </div>
 </section>
@@ -105,5 +124,89 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
     <p class="fine">&copy; 2026 Systemology Agency</p>
   </div>
 </footer>
+
+<dialog class="wl" id="wl-dialog" aria-labelledby="wl-title">
+  <div class="wl-box">
+    <button type="button" class="wl-x" id="wl-x" aria-label="Close">&times;</button>
+    <div id="wl-fields">
+      <h2 id="wl-title">Join the Lifetime Nurture wait list</h2>
+      <p>Leave your name and email. We will email you when the Lifetime Nurture System opens in 2027.</p>
+      <form id="wl" novalidate>
+        <label for="wl-first">First name</label>
+        <input id="wl-first" type="text" autocomplete="given-name" required>
+        <label for="wl-last">Last name</label>
+        <input id="wl-last" type="text" autocomplete="family-name" required>
+        <label for="wl-email">Email</label>
+        <input id="wl-email" type="email" autocomplete="email" inputmode="email" required>
+        <input class="wl-hp" id="wl-site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p id="wl-err" role="alert"></p>
+        <button type="submit" class="btn btn-primary" id="wl-submit">Join the wait list</button>
+        <p class="wl-fine">You can unsubscribe at any time.</p>
+      </form>
+    </div>
+    <div id="wl-done" hidden>
+      <h2 id="wl-done-title">You are on the list.</h2>
+      <p>We will email you when the Lifetime Nurture System opens.</p>
+      <button type="button" class="btn wl-plain" id="wl-close">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Lifetime Nurture waitlist pop-up. Posts first name, last name and email to Kit,
+     tag systemology-ltn-waitlist (id 27899679). The key in the script is Kit's PUBLIC key,
+     safe in page source. Bot traps match /assets/soon.js. -->
+<script>
+(function () {
+  var KIT_PUB = "1sNcVDssIRtQ-GnEJiUemg";
+  var TAG = 27899679;
+  var $ = function (id) { return document.getElementById(id); };
+  var dialog = $("wl-dialog"), open = $("wl-open"), form = $("wl");
+  var first = $("wl-first"), last = $("wl-last"), email = $("wl-email");
+  var err = $("wl-err"), submit = $("wl-submit");
+  var LOADED = Date.now();
+  var downOnBackdrop = false;
+
+  function close() { dialog.close(); }
+  function success() {
+    $("wl-fields").hidden = true;
+    $("wl-done").hidden = false;
+    dialog.setAttribute("aria-labelledby", "wl-done-title");
+    if (dialog.open) $("wl-close").focus();
+  }
+  function fail(field, msg) { err.textContent = msg; field.focus(); }
+
+  open.addEventListener("click", function () { dialog.showModal(); });
+  $("wl-x").addEventListener("click", close);
+  $("wl-close").addEventListener("click", close);
+  // Backdrop clicks target the dialog itself. A text drag that ends outside does not close it.
+  dialog.addEventListener("mousedown", function (e) { downOnBackdrop = e.target === dialog; });
+  dialog.addEventListener("click", function (e) { if (downOnBackdrop && e.target === dialog) close(); });
+  // Safari does not focus buttons on click, so return focus explicitly.
+  dialog.addEventListener("close", function () { open.focus(); });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = first.value.trim(), l = last.value.trim(), v = email.value.trim();
+    if (!f) return fail(first, "Enter your first name.");
+    if (!l) return fail(last, "Enter your last name.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return fail(email, "Enter a valid email.");
+    // Bot traps: honeypot filled or submitted under 3s after load. Fake success, no Kit call.
+    if ($("wl-site").value || Date.now() - LOADED < 3000) return success();
+    submit.disabled = true;
+    err.textContent = "";
+    fetch("https://api.convertkit.com/v3/tags/" + TAG + "/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ api_key: KIT_PUB, email: v, first_name: f, fields: { last_name: l } })
+    }).then(function (r) {
+      if (!r.ok) throw new Error("kit " + r.status);
+      success();
+    }).catch(function () {
+      submit.disabled = false;
+      err.innerHTML = 'Something went wrong. Please try again, or <a href="/contact/">send us a message</a>.';
+    });
+  });
+})();
+</script>
 </body>
 </html>
