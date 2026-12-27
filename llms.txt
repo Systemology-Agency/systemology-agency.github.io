@@ -1,0 +1,12 @@
+# Systemology
+
+> AI systems and CRM builds for real estate agents and teams.
+
+## Offers
+
+- [CRM Money Machine](https://systemology.agency/crmmm/): A done-for-you Lofty CRM build for real estate agents and teams. Systemology sets up all 4 pillars: the website, automations, settings and organization. It includes data import, calls, texts and email setup, A2P 10DLC texting registration, a Lofty website with IDX, Lifetime Nurture automations and a walkthrough call. Pricing is a custom quote given before anything starts. Every item on the build list works at the walkthrough call, and anything on the list that breaks in the first 30 days is fixed at no cost.
+
+## Contact
+
+- Request a demo: https://calendly.com/leochenrealtor/sss
+- Support: dreamteam@systemology.agency
