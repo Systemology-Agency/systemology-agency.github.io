@@ -50,8 +50,10 @@ a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 
 /* nav */
 .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
-.nav img{height:34px;width:auto}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:92px;gap:16px}
+.nav .wrap>*{flex-shrink:0}
+.nav .wrap>a:first-child{flex:0 1 280px;min-width:0}
+.nav img{display:block;width:100%;height:auto}
 .nav .btn{padding:11px 22px;font-size:.92rem}
 
 /* hero */
@@ -121,8 +123,9 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
   .tile--tall{flex-direction:row;align-items:center;justify-content:space-between;gap:24px}
 }
 @media (max-width:600px){
-  .nav .wrap{height:66px}
-  .nav img{height:28px}
+  .nav .wrap{height:76px}
+  .nav .wrap>a:first-child{flex-basis:230px}
+  .nav .btn{padding:10px 12px;font-size:.88rem}
   .lead{font-size:1.1rem}
   .card{padding:28px 22px}
   footer .wrap{grid-template-columns:1fr;gap:24px}
@@ -174,7 +177,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
 
 <nav class="nav">
   <div class="wrap">
-    <a href="/"><img src="/assets/logo.png" alt="Systemology" width="475" height="75"></a>
+    <a href="/"><img src="/assets/logo-full.png" alt="Systemology, The Future of Ideas" width="850" height="193"></a>
     <a class="btn btn-primary" href="https://calendly.com/leochenrealtor/sss" target="_blank" rel="noopener noreferrer">Book a call</a>
   </div>
 </nav>

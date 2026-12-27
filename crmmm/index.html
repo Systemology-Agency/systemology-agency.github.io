@@ -58,8 +58,10 @@ h2{font-size:clamp(1.9rem,3.4vw,2.7rem);margin-bottom:16px}
 
 /* nav */
 .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
-.nav img{height:34px;width:auto}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:92px;gap:16px}
+.nav .wrap>*{flex-shrink:0}
+.nav .wrap>a:first-child{flex:0 1 280px;min-width:0}
+.nav img{display:block;width:100%;height:auto}
 .nav-links{display:flex;gap:30px;list-style:none}
 .nav-links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem}
 .nav-links a:hover{color:var(--teal)}
@@ -524,6 +526,7 @@ body.has-glow #cursor-glow{opacity:1}
   #cursor-glow{display:none}
 }
 
+@media (max-width:1140px){.nav-links{display:none}}
 @media (max-width:960px){
   .nav-links{display:none}
   .cards3,.tgrid,.steps{grid-template-columns:1fr}
@@ -692,7 +695,7 @@ body.has-glow #cursor-glow{opacity:1}
 
 <nav class="nav">
   <div class="wrap">
-    <a href="/"><img src="/assets/logo.png" alt="Systemology"></a>
+    <a href="/"><img src="/assets/logo-full.png" alt="Systemology, The Future of Ideas" width="850" height="193"></a>
     <ul class="nav-links">
       <li><a href="#who">Who it's for</a></li>
       <li><a href="#what">What you get</a></li>
