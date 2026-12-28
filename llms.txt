@@ -1,12 +1,32 @@
 # Systemology
 
-> AI systems and CRM builds for real estate agents and teams.
+> Systemology builds your ideas into AI systems that run your business. AI systems and CRM builds for real estate agents and teams. Founded by Leo Chen.
 
-## Offers
+The home page, https://systemology.agency/, offers three ways to start: Programs, Products and Consultation.
+
+## Programs
+
+We build your system or coach you to run it.
 
 - [CRM Money Machine](https://systemology.agency/crmmm/): A done-for-you Lofty CRM build for real estate agents and teams. Systemology sets up all 4 pillars: the website, automations, settings and organization. It includes data import, calls, texts and email setup, A2P 10DLC texting registration, a Lofty website with IDX, Lifetime Nurture automations and a walkthrough call. Pricing is a custom quote given before anything starts. Every item on the build list works at the walkthrough call, and anything on the list that breaks in the first 30 days is fixed at no cost.
+- [OC Home Club](https://app.leochenre.com/hc/): Orange County home maintenance membership.
+- [Sales Systems Mastermind](https://systemology.agency/ssm/): Weekly live coaching.
+
+## Products
+
+Buy online and use them yourself.
+
+- [5-Agent CEO System](https://gh.onetimeautomation.ai/5-agent-ceo-system/): AI agents that organize your inbox and calendar.
+- [Deal of the Week Pro](https://systemology.agency/deal-of-the-week-pro/): 3 finished listing emails every Tuesday.
+- [Lifetime Nurture System](https://systemology.agency/ltn/): Done-for-you nurture emails.
+
+## Consultation
+
+Book a call and tell us about your business.
+
+- [Systems Strategy Session](https://calendly.com/leochenrealtor/sss): Together we will scope your project and talk through ways to reach your goals.
 
 ## Contact
 
-- Request a demo: https://calendly.com/leochenrealtor/sss
+- Book a call: https://calendly.com/leochenrealtor/sss
 - Support: https://systemology.agency/contact/
