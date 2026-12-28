@@ -26,6 +26,13 @@ Book a call and tell us about your business.
 
 - [Systems Strategy Session](https://calendly.com/leochenrealtor/sss): Together we will scope your project and talk through ways to reach your goals.
 
+## Free
+
+Copy a prompt or join our community.
+
+- [Free AI system prompts](https://gh.onetimeautomation.ai/): Prompts and checklists to copy and paste into Claude or ChatGPT, with articles on how we use AI agents in our own business. Free to use.
+- [Free Skool community](https://www.skool.com/ssm/about): Ask questions, get answers from people running these systems, share what you automated and get new prompts and checklists first. Free to join.
+
 ## Contact
 
 - Book a call: https://calendly.com/leochenrealtor/sss

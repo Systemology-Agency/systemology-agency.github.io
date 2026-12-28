@@ -147,6 +147,43 @@ a.tile b,a.tile small{text-wrap:balance}
 .tile--tall .who{display:none}
 .tile .btn{padding:12px 24px;flex:none;white-space:nowrap}
 
+/* free section */
+.fl{list-style:none;display:grid;gap:8px}
+.fl li{position:relative;padding-left:22px;font-size:.95rem;line-height:1.5;text-wrap:pretty}
+.fl li::before{content:"";position:absolute;left:0;top:.48em;width:9px;height:9px;border-radius:2px;background:var(--teal)}
+.btn-sk{padding-left:16px}
+.btn-sk img{flex:none;width:30px;height:30px;border-radius:8px}
+.note{display:block;color:var(--muted);font-size:.82rem;line-height:1.4}
+.act{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px}
+.act .btn{white-space:nowrap}
+@media (max-width:600px){
+  .act{flex-direction:column;align-items:stretch;gap:10px}
+  .act .btn{padding:13px 14px;font-size:.96rem}
+  .act .btn>svg{display:none}
+  .act .note{text-align:center}
+}
+
+/* prompt page: the cursor blinks. chat: two panels. tag: the price */
+.i3-doc .i3-m,.i3-chat .i3-m,.i3-tag .i3-m{transform:rotateY(-20deg);animation:i3-rock 3s ease-in-out infinite alternate}
+.i3-doc .i3-b{--w:22px;--h:26px;--d:5.5px;--f:#1b4670;--r:#143652;--l:#3a72a5;--t:#8db2d3}
+.i3-doc .i3-pg{left:14px;top:12.5px;width:72px;height:88px;transform:translateZ(3px) scale(.25)}
+.i3-cur{animation:twblink 1.1s steps(1) infinite}
+.i3-chat .i3-b{--w:24px;--h:16px;--d:4px;--f:#8db2d3;--r:#6f9cc4;--l:#a5c3de;--t:#dbe7f2;transform:translate3d(-5px,-7px,-6px)}
+.i3-chat .i3-b+.i3-b{--f:#255c8e;--r:#1b4670;--l:#3a72a5;--t:#8db2d3;transform:translate3d(5px,6px,6px)}
+.i3-chat .i3-pg{left:16px;top:21px;width:96px;height:64px;background:none;transform:translateZ(8.3px) scale(.25)}
+.i3-tag .i3-b{--w:28px;--h:18px;--d:5px;--f:#1b4670;--r:#143652;--l:#3a72a5;--t:#8db2d3}
+.i3-tag .i3-pg{left:11px;top:16px;width:96px;height:56px;border-radius:8px;transform:translateZ(2.8px) scale(.25)}
+
+.free{background:var(--soft);border-top:1px solid var(--line);padding:80px 0 92px;text-align:center}
+.free h2.free-h{font-size:clamp(1.9rem,3.6vw,2.6rem);margin-bottom:12px}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px;text-align:left}
+.cards2 .card{gap:18px}
+.cards2 .card .head{margin-bottom:0}
+.cards2 .card h3{font-size:1.5rem}
+.cards2 .card > p{margin:0;min-height:0;color:var(--ink);font-weight:600;font-size:1.15rem;line-height:1.4}
+.cards2 .fl{flex:1;align-content:start}
+@media (max-width:860px){.cards2{grid-template-columns:1fr}.free{padding:60px 0 68px}}
+
 /* footer */
 footer{background:var(--ink);color:#aab2c0;padding:56px 0 40px;font-size:.85rem}
 footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
@@ -249,8 +286,8 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
     {
       "@type": "ItemList",
       "@id": "https://systemology.agency/#offers",
-      "name": "Systemology programs, products and consultation",
-      "numberOfItems": 7,
+      "name": "Systemology programs, products, consultation and free resources",
+      "numberOfItems": 9,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -300,6 +337,20 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
           "name": "Systems Strategy Session",
           "description": "Consultation: Together we will scope your project and talk through ways to reach your goals.",
           "url": "https://calendly.com/leochenrealtor/sss"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Free AI system prompts",
+          "description": "Free: Prompts and checklists to copy, with articles on how we use AI agents in our own business",
+          "url": "https://gh.onetimeautomation.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Free Skool community",
+          "description": "Free: Ask questions, share what you automated and get new prompts and checklists first",
+          "url": "https://www.skool.com/ssm/about"
         }
       ]
     }
@@ -392,6 +443,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="free">
+  <div class="wrap">
+    <h2 class="free-h">Or start free.</h2>
+    <p class="lead">Copy a prompt or join our community.</p>
+    <div class="cards2">
+      <article class="card"><div class="head"><div class="ico"><span class="i3 i3-doc" aria-hidden="true"><span class="i3-sh"></span><span class="i3-v"><span class="i3-m"><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="i3-pg" viewBox="0 0 18 22" fill="none"><path d="M3.4 5.2l3 2.6-3 2.6" stroke="#255c8e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path class="i3-cur" d="M8.6 10.6h4.4" stroke="#255c8e" stroke-width="1.7" stroke-linecap="round"/><path d="M3.4 15h11.2M3.4 18.2h7" stroke="#b3cbe0" stroke-width="1.5" stroke-linecap="round"/></svg></span></span></span></div><h3>Free AI system prompts</h3></div><p>Build it once. Run it forever.</p><ul class="fl"><li>Copy a prompt and paste it into Claude or ChatGPT</li><li>Use a checklist to find what to automate first</li><li>Read how we use AI agents in our own business</li></ul><div class="act"><a class="btn btn-primary" href="https://gh.onetimeautomation.ai/" target="_blank" rel="noopener noreferrer">Get the free prompts<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="note">Free to use</span></div></article>
+      <article class="card"><div class="head"><div class="ico"><span class="i3 i3-chat" aria-hidden="true"><span class="i3-sh"></span><span class="i3-v"><span class="i3-m"><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="i3-pg" viewBox="0 0 24 16"><circle cx="7" cy="8" r="1.7" fill="#fff"/><circle cx="12" cy="8" r="1.7" fill="#fff"/><circle cx="17" cy="8" r="1.7" fill="#fff"/></svg></span></span></span></div><h3>Free community</h3></div><p>Build it with people doing the same.</p><ul class="fl"><li>Ask questions, get answers from people running these systems</li><li>Share what you automated and get feedback</li><li>Get new prompts and checklists first</li></ul><div class="act"><a class="btn btn-primary btn-sk" href="https://www.skool.com/ssm/about" target="_blank" rel="noopener noreferrer"><img src="/assets/skool-icon.png" alt="" width="128" height="128" loading="lazy"><span>Join the Skool community</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="note">Free to join</span></div></article>
     </div>
   </div>
 </section>
