@@ -184,6 +184,18 @@ a.tile b,a.tile small{text-wrap:balance}
 .cards2 .fl{flex:1;align-content:start}
 @media (max-width:860px){.cards2{grid-template-columns:1fr}.free{padding:60px 0 68px}}
 
+/* load and scroll animations, same motion as the CRM Money Machine page */
+.blob{position:absolute;z-index:0;border-radius:50%;filter:blur(90px);pointer-events:none}
+.blob-a{top:60px;left:6%;width:340px;height:340px;background:rgba(37,92,142,.20);animation:pulse-slow 6s cubic-bezier(.4,0,.6,1) infinite}
+.blob-b{top:220px;right:5%;width:280px;height:280px;background:rgba(173,52,87,.14);animation:pulse-slow 9s cubic-bezier(.4,0,.6,1) infinite 1.5s}
+.blob-c{top:520px;left:40%;width:260px;height:260px;background:rgba(203,188,121,.18);animation:pulse-slow 7s cubic-bezier(.4,0,.6,1) infinite .8s}
+.hero .wrap{position:relative;z-index:1}
+@keyframes pulse-slow{0%,100%{opacity:1}50%{opacity:.5}}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.now{transition:none}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}.js .reveal{opacity:1;transform:none;transition:none}}
+
 /* footer */
 footer{background:var(--ink);color:#aab2c0;padding:56px 0 40px;font-size:.85rem}
 footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
@@ -374,6 +386,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main>
 <section class="hero">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div><div class="blob blob-c"></div>
   <div class="wrap">
     <h1 class="rise">We build your ideas into an AI system <span class="tw">that runs your business.</span></h1>
     <script>
@@ -412,7 +425,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="lead rise r1">Pick where you want to start.</p>
 
     <div class="cards3">
-      <article class="card rise r2">
+      <article class="card reveal">
         <div class="head"><div class="ico"><span class="i3 i3-clip" aria-hidden="true"><span class="i3-sh"></span><span class="i3-v"><span class="i3-m"><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="i3-pg" viewBox="0 0 18 22" fill="none"><path d="M2.2 6.4h4.6v4.6H2zM2.2 13.6h4.6v4.6H2z" fill="#cfdfed"/><path d="M9 8.7h6.6M9 15.9h6.6" stroke="#255c8e" stroke-width="1.7" stroke-linecap="round"/><g class="i3-tk"><rect x="2.2" y="6.4" width="4.6" height="4.6" rx="1.1" fill="#255c8e"/><path d="M3.3 8.8l.9.9 1.6-1.9" stroke="#fff" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/></g><g class="i3-tk"><rect x="2.2" y="13.6" width="4.6" height="4.6" rx="1.1" fill="#255c8e"/><path d="M3.3 16.0l.9.9 1.6-1.9" stroke="#fff" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span></span></span></div>
         <h2>Programs</h2></div>
         <p>We build your system or coach you to run it.</p>
@@ -423,7 +436,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </article>
 
-      <article class="card rise r3">
+      <article class="card reveal">
         <div class="head"><div class="ico"><span class="i3 i3-box" aria-hidden="true"><span class="i3-sh"></span><span class="i3-v"><span class="i3-m"><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span></span></span></span></div>
         <h2>Products</h2></div>
         <p>Buy online and use them yourself.</p>
@@ -434,7 +447,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </article>
 
-      <article class="card rise r4">
+      <article class="card reveal">
         <div class="head"><div class="ico"><span class="i3 i3-cal" aria-hidden="true"><span class="i3-sh"></span><span class="i3-v"><span class="i3-m"><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="i3-pg" viewBox="0 0 25 16.5"><path d="M.2 0v16.3h24.6V0" fill="none" stroke="#a5c3de" stroke-width=".4"/><path d="M3.1 2.4h2.6v2h-2.6zM8.5 2.4h2.6v2h-2.6zM13.9 2.4h2.6v2h-2.6zM19.3 2.4h2.6v2h-2.6zM3.1 7.2h2.6v2h-2.6zM8.5 7.2h2.6v2h-2.6zM19.3 7.2h2.6v2h-2.6zM3.1 12.0h2.6v2h-2.6zM8.5 12.0h2.6v2h-2.6zM13.9 12.0h2.6v2h-2.6zM19.3 12.0h2.6v2h-2.6z" fill="#b3cbe0"/><circle cx="15.2" cy="8.2" r="2.3" fill="#255c8e"/></svg><svg class="i3-pg" viewBox="0 0 25 16.5"><path d="M.2 0v16.3h24.6V0" fill="none" stroke="#a5c3de" stroke-width=".4"/><path d="M3.1 2.4h2.6v2h-2.6zM8.5 2.4h2.6v2h-2.6zM13.9 2.4h2.6v2h-2.6zM19.3 2.4h2.6v2h-2.6zM3.1 7.2h2.6v2h-2.6zM8.5 7.2h2.6v2h-2.6zM13.9 7.2h2.6v2h-2.6zM19.3 7.2h2.6v2h-2.6zM3.1 12.0h2.6v2h-2.6zM13.9 12.0h2.6v2h-2.6zM19.3 12.0h2.6v2h-2.6z" fill="#b3cbe0"/><circle cx="9.8" cy="13.0" r="2.3" fill="#255c8e"/></svg><svg class="i3-pg" viewBox="0 0 25 16.5"><path d="M.2 0v16.3h24.6V0" fill="none" stroke="#a5c3de" stroke-width=".4"/><path d="M3.1 2.4h2.6v2h-2.6zM8.5 2.4h2.6v2h-2.6zM13.9 2.4h2.6v2h-2.6zM19.3 2.4h2.6v2h-2.6zM3.1 7.2h2.6v2h-2.6zM8.5 7.2h2.6v2h-2.6zM19.3 7.2h2.6v2h-2.6zM3.1 12.0h2.6v2h-2.6zM8.5 12.0h2.6v2h-2.6zM13.9 12.0h2.6v2h-2.6zM19.3 12.0h2.6v2h-2.6z" fill="#b3cbe0"/><circle cx="15.2" cy="8.2" r="2.3" fill="#255c8e"/></svg></span></span></span></div>
         <h2>Consultation</h2></div>
         <p>Book a call and tell us about your business.</p>
@@ -449,15 +462,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="free">
   <div class="wrap">
-    <h2 class="free-h">Free AI resources</h2>
-    <p class="lead">Copy a prompt or join our community.</p>
+    <h2 class="free-h reveal">Free AI resources</h2>
+    <p class="lead reveal">Copy a prompt or join our community.</p>
     <div class="cards2">
-      <article class="card"><div class="head"><div class="ico"><span class="i3 i3-doc" aria-hidden="true"><span class="i3-sh"></span><span class="i3-v"><span class="i3-m"><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="i3-pg" viewBox="0 0 18 22" fill="none"><path d="M3.4 5.2l3 2.6-3 2.6" stroke="#255c8e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path class="i3-cur" d="M8.6 10.6h4.4" stroke="#255c8e" stroke-width="1.7" stroke-linecap="round"/><path d="M3.4 15h11.2M3.4 18.2h7" stroke="#b3cbe0" stroke-width="1.5" stroke-linecap="round"/></svg></span></span></span></div><h3>Free system blueprints</h3></div><p>Build it once. Run it forever.</p><ul class="fl"><li>Copy a prompt and paste it into Claude or ChatGPT</li><li>Use a checklist to find what to automate first</li><li>Read how we use AI agents in our own business</li></ul><div class="act"><a class="btn btn-primary" href="https://gh.onetimeautomation.ai/" target="_blank" rel="noopener noreferrer">Get the free prompts<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="note">Free to use</span></div></article>
-      <article class="card"><div class="head"><div class="ico"><span class="i3 i3-chat" aria-hidden="true"><span class="i3-sh"></span><span class="i3-v"><span class="i3-m"><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="i3-pg" viewBox="0 0 24 16"><circle cx="7" cy="8" r="1.7" fill="#fff"/><circle cx="12" cy="8" r="1.7" fill="#fff"/><circle cx="17" cy="8" r="1.7" fill="#fff"/></svg></span></span></span></div><h3>Free community</h3></div><p>Build it with people doing the same.</p><ul class="fl"><li>Ask questions, get answers from people running these systems</li><li>Share what you automated and get feedback</li><li>Get new prompts and checklists first</li></ul><div class="act"><a class="btn btn-primary btn-sk" href="https://www.skool.com/ssm/about" target="_blank" rel="noopener noreferrer"><img src="/assets/skool-icon.png" alt="" width="128" height="128" loading="lazy"><span>Join the Skool community</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="note">Free to join</span></div></article>
+      <article class="card reveal"><div class="head"><div class="ico"><span class="i3 i3-doc" aria-hidden="true"><span class="i3-sh"></span><span class="i3-v"><span class="i3-m"><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="i3-pg" viewBox="0 0 18 22" fill="none"><path d="M3.4 5.2l3 2.6-3 2.6" stroke="#255c8e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path class="i3-cur" d="M8.6 10.6h4.4" stroke="#255c8e" stroke-width="1.7" stroke-linecap="round"/><path d="M3.4 15h11.2M3.4 18.2h7" stroke="#b3cbe0" stroke-width="1.5" stroke-linecap="round"/></svg></span></span></span></div><h3>Free system blueprints</h3></div><p>Build it once. Run it forever.</p><ul class="fl"><li>Copy a prompt and paste it into Claude or ChatGPT</li><li>Use a checklist to find what to automate first</li><li>Read how we use AI agents in our own business</li></ul><div class="act"><a class="btn btn-primary" href="https://gh.onetimeautomation.ai/" target="_blank" rel="noopener noreferrer">Get the free prompts<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="note">Free to use</span></div></article>
+      <article class="card reveal"><div class="head"><div class="ico"><span class="i3 i3-chat" aria-hidden="true"><span class="i3-sh"></span><span class="i3-v"><span class="i3-m"><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="i3-b"><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="i3-pg" viewBox="0 0 24 16"><circle cx="7" cy="8" r="1.7" fill="#fff"/><circle cx="12" cy="8" r="1.7" fill="#fff"/><circle cx="17" cy="8" r="1.7" fill="#fff"/></svg></span></span></span></div><h3>Free community</h3></div><p>Build it with people doing the same.</p><ul class="fl"><li>Ask questions, get answers from people running these systems</li><li>Share what you automated and get feedback</li><li>Get new prompts and checklists first</li></ul><div class="act"><a class="btn btn-primary btn-sk" href="https://www.skool.com/ssm/about" target="_blank" rel="noopener noreferrer"><img src="/assets/skool-icon.png" alt="" width="128" height="128" loading="lazy"><span>Join the Skool community</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="note">Free to join</span></div></article>
     </div>
   </div>
 </section>
 </main>
+<script>
+/* fade up on scroll, staggered inside each group that comes into view together */
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  function show(){els.forEach(function(el){el.classList.add('now','in');});}
+  try{
+    if(/[?&]static/.test(location.search)||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){show();return;}
+    var io=new IntersectionObserver(function(entries){
+      var base=performance.now()<1500?220:0, n=0;
+      entries.forEach(function(e){
+        if(!e.isIntersecting){return;}
+        var el=e.target, wait=base+Math.min(n*90,540); n++;
+        io.unobserve(el);
+        el.style.transitionDelay=wait+'ms';
+        el.classList.add('in');
+        /* hand the element back to its own hover styles once it has arrived */
+        setTimeout(function(){el.style.transitionDelay='';el.classList.remove('reveal','in');},wait+900);
+      });
+    },{threshold:0.08,rootMargin:'0px 0px -60px 0px'});
+    els.forEach(function(el){io.observe(el);});
+  }catch(err){show();}
+})();
+</script>
+
 
 <footer>
   <div class="wrap">
