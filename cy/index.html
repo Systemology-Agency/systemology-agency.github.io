@@ -5,8 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book a time with Leo Chen | Systemology</title>
 <meta name="robots" content="noindex">
-<script>location.replace('https://calendly.com/leochenrealtor/sss');</script>
-<meta http-equiv="refresh" content="0; url=https://calendly.com/leochenrealtor/sss">
+<script>
+  // The Google Ads conversion matches /cy/index.html, so show that address before the tag loads. Keeps ?gclid.
+  if (/\/cy\/?$/.test(location.pathname)) history.replaceState(null, '', '/cy/index.html' + location.search + location.hash);
+  // Forward to Calendly once the tag has had time to report. Never hold a visitor longer than 2.5 seconds.
+  var gone = false;
+  function go(){ if (!gone) { gone = true; location.replace('https://calendly.com/leochenrealtor/sss'); } }
+  setTimeout(go, 2500);
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5LR2TTPQ" onload="setTimeout(go, 1000)" onerror="go()"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://calendly.com/leochenrealtor/sss"></noscript>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
 </head>
